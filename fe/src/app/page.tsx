@@ -1,6 +1,5 @@
 import {
   CtaBand,
-  ExampleAnalysis,
   Footer,
   Hero,
   HowItWorks,
@@ -19,7 +18,6 @@ export default function Home() {
         <Statement />
         <HowItWorks />
         <Recommendations />
-        <ExampleAnalysis />
         <Trust />
         <CtaBand />
       </main>

@@ -10,7 +10,7 @@ import { FunnelCard } from "./funnel-card";
 import { Reveal } from "./reveal";
 
 const START_HREF = "/business/analysis/konteks";
-const EXAMPLE_HREF = "/business/analysis";
+const EXAMPLE_HREF = "/demo";
 
 /* ---------- Primitif ---------- */
 
@@ -270,25 +270,6 @@ export function Recommendations() {
           </Reveal>
         ))}
       </div>
-    </Section>
-  );
-}
-
-/* ---------- Contoh analisis ---------- */
-
-export function ExampleAnalysis() {
-  return (
-    <Section id="contoh" className="py-20 sm:py-24">
-      <Reveal>
-        <Label>Contoh analisis</Label>
-        <Heading className="mt-4">Seperti ini hasilnya.</Heading>
-      </Reveal>
-      <Reveal
-        delay={100}
-        className="mt-10 flex aspect-video items-center justify-center rounded-[10px] border border-dashed border-line bg-panel"
-      >
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-subtle">Gambar contoh analisis</p>
-      </Reveal>
     </Section>
   );
 }
