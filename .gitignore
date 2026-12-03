@@ -24,3 +24,6 @@ twin/target/
 
 # Hasil twin lokal untuk uji viewer (/dasbor?src=/samples/...)
 fe/public/samples/
+
+# Screenshot dokumentasi lokal
+context/screenshots/
