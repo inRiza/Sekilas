@@ -7,8 +7,8 @@ import React, { useState } from 'react';
 
 import { SekilasLogo } from '@/components/brand/logo';
 import { SekilasMascot } from '@/components/brand/mascot';
+import { DEMO_USER } from '@/lib/demo/demo-data';
 import {
-  CURRENT_USER,
   setDemoUserSession,
   signInWithEmailPassword,
   signInWithGoogleOAuth,
@@ -53,8 +53,8 @@ export default function LoginPage() {
   };
 
   const handleDemoLogin = () => {
-    setDemoUserSession(CURRENT_USER);
-    router.push('/businesses');
+    setDemoUserSession(DEMO_USER);
+    router.push('/businesses/analyses');
   };
 
   return (
@@ -173,7 +173,7 @@ export default function LoginPage() {
               onClick={handleDemoLogin}
               className="flex h-10 w-full items-center justify-center rounded-md border border-dashed border-line bg-panel/60 px-4 text-xs font-medium text-muted transition hover:bg-panel hover:text-ink"
             >
-              Masuk cepat sebagai Akun Demo (Selasar Kopi)
+              Lihat akun demo (hasil analisis nyata)
             </button>
           </div>
 

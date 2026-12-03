@@ -1,0 +1,53 @@
+{
+  "name": "anl-f87983ca7730",
+  "label": "IMG_4304 (1).MOV",
+  "video": "anl_f87983ca7730.webm",
+  "frames": 149,
+  "registered": 51,
+  "points": 4454,
+  "seconds": 758,
+  "up": [0.02234, -0.96083, -0.27622],
+  "camera_path": "anl-f87983ca7730.path.json",
+  "diagnosis": {
+ "summary": "Bagian detik 2–24 terpetakan terpisah (video terpecah jadi 2 bagian): sudut kamera berubah terlalu cepat sehingga frame berurutan tidak nyambung. Saran: belok dan naik lebih pelan, sambil terus melangkah.",
+ "issues": [
+  {
+   "kind": "terpisah",
+   "start_s": 2.0,
+   "end_s": 24.5,
+   "frames": 45,
+   "causes": [
+    "cepat"
+   ]
+  },
+  {
+   "kind": "hilang",
+   "start_s": 47.0,
+   "end_s": 64.5,
+   "frames": 35,
+   "causes": [
+    "blur",
+    "dekat"
+   ]
+  },
+  {
+   "kind": "hilang",
+   "start_s": 69.5,
+   "end_s": 74.5,
+   "frames": 10,
+   "causes": [
+    "cepat"
+   ]
+  }
+ ],
+ "parts": 2,
+ "shown": {
+  "start_s": 24.5,
+  "end_s": 69.5,
+  "frames": 51
+ },
+ "frames": 149
+},
+  "created_at": "2026-11-29T03:12:16Z",
+  "files": ["anl-f87983ca7730.ply", "anl-f87983ca7730.splat"]
+}

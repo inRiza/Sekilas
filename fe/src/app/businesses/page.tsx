@@ -19,6 +19,7 @@ import {
   subscribeCrudChanges,
   updateBusiness,
 } from '@/lib/api/crud';
+import { useIsDemo } from '@/lib/demo/use-demo';
 import { Analysis, Business, BusinessType } from '@/types/api';
 
 const CATEGORY_OPTIONS: SelectOption<BusinessType>[] = [
@@ -29,6 +30,7 @@ const CATEGORY_OPTIONS: SelectOption<BusinessType>[] = [
 ];
 
 export default function BusinessesPage() {
+  const isDemo = useIsDemo();
   const [businesses, setBusinesses] = useState<Business[]>(() => getLocalBusinesses());
   const [analyses, setAnalyses] = useState<Analysis[]>(() => getLocalAnalyses());
 
@@ -130,14 +132,14 @@ export default function BusinessesPage() {
               </p>
             </div>
 
-            <button
+            {!isDemo && <button
               type="button"
               onClick={() => setShowAddModal(true)}
               className="btn-primary inline-flex h-9 items-center gap-2 rounded-md px-4 text-xs font-semibold text-white shadow-xs transition shrink-0"
             >
               <PlusIcon size={14} />
               <span>Tambah Tempat Usaha Baru</span>
-            </button>
+            </button>}
           </div>
 
           {/* Business Cards Grid */}
@@ -160,6 +162,7 @@ export default function BusinessesPage() {
                         <span className="font-mono text-[11px] text-subtle mr-1">
                           {bizAnalyses.length} Analisis Video
                         </span>
+                        {!isDemo && <>
                         <button
                           type="button"
                           onClick={() => openEditModal(biz)}
@@ -178,6 +181,7 @@ export default function BusinessesPage() {
                         >
                           <Trash2 size={13} />
                         </button>
+                        </>}
                       </div>
                     </div>
 

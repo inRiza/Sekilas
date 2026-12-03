@@ -1,3 +1,4 @@
+import { DEMO_READ_ONLY_MESSAGE, demoGet, demoWhatIf, isDemoMode } from '@/lib/demo/demo-data';
 import { createClient } from '@/lib/supabase/client';
 import type {
   AgentDecision,
@@ -24,6 +25,8 @@ export function resolveMediaUrl(raw?: string | null): string | null {
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:image/')) {
     return trimmed;
   }
+  // Aset akun demo disajikan statis oleh FE sendiri (public/demo).
+  if (trimmed.startsWith('/demo/')) return trimmed;
   if (trimmed.startsWith('/')) {
     return `${API_ORIGIN}${trimmed}`;
   }
@@ -229,6 +232,12 @@ export function subscribeBackendStatus(listener: () => void): () => void {
 }
 
 async function tryApiFetch<T>(path: string, init?: RequestInit): Promise<T | null> {
+  if (isDemoMode()) {
+    // Akun demo hanya-baca: GET dari snapshot statis, perubahan tidak dikirim ke mana pun.
+    setBackendStatus('online');
+    const method = (init?.method ?? 'GET').toUpperCase();
+    return method === 'GET' ? demoGet<T>(path) : null;
+  }
   try {
     const authHeader = await getAuthHeaders();
     const res = await fetch(`${API_BASE}${path}`, {
@@ -903,6 +912,11 @@ export class SimulationRequiredError extends Error {
 
 export async function fetchDashboardData(analysisId?: string | null): Promise<DashboardData> {
   const id = analysisId || 'selasar-kopi';
+  if (isDemoMode()) {
+    const demo = await demoGet<DashboardData>(`/analyses/${id}/dashboard?require_existing=true`);
+    if (demo) return demo;
+    throw new Error('Data dasbor demo tidak ditemukan.');
+  }
   const authHeader = await getAuthHeaders();
   try {
     const res = await fetch(`${API_BASE}/analyses/${id}/dashboard?require_existing=true`, {
@@ -943,6 +957,11 @@ export async function runWhatIfProjection(
   mode: 'estimasi_cepat' | 'terverifikasi_simulasi' = 'estimasi_cepat',
   signal?: AbortSignal,
 ): Promise<WhatIfProjectionData> {
+  if (isDemoMode()) {
+    const demo = await demoWhatIf(analysisId, checkedRecommendationIds, mode);
+    if (demo) return demo;
+    throw new Error('Proyeksi untuk kombinasi ini belum tersedia di akun demo.');
+  }
   const authHeader = await getAuthHeaders();
   const res = await fetch(`${API_BASE}/analyses/${analysisId}/dashboard/what-if`, {
     method: 'POST',
@@ -973,6 +992,7 @@ export async function fetchAgentDecisions(analysisId?: string | null): Promise<A
 
 export async function triggerSimulationRun(analysisId?: string | null): Promise<void> {
   const id = analysisId || 'selasar-kopi';
+  if (isDemoMode()) throw new Error(DEMO_READ_ONLY_MESSAGE);
   const authHeader = await getAuthHeaders();
   const res = await fetch(`${API_BASE}/analyses/${id}/simulation`, {
     method: 'POST',

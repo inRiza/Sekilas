@@ -21,10 +21,12 @@ import {
   subscribeCrudChanges,
   updateAnalysis,
 } from '@/lib/api/crud';
+import { useIsDemo } from '@/lib/demo/use-demo';
 import { Analysis, Business } from '@/types/api';
 
 function BusinessAnalysesInner() {
   const router = useRouter();
+  const isDemo = useIsDemo();
   const searchParams = useSearchParams();
   const requestedBizId = searchParams.get('businessId');
 
@@ -137,7 +139,7 @@ function BusinessAnalysesInner() {
               >
                 Ganti Tempat Usaha
               </Link>
-              <button
+              {!isDemo && <button
                 type="button"
                 onClick={() => {
                   setNewAnalysisName('');
@@ -147,7 +149,7 @@ function BusinessAnalysesInner() {
               >
                 <PlusIcon size={14} className="shrink-0" />
                 <span>Buat Analisis Baru</span>
-              </button>
+              </button>}
             </div>
           </div>
 
@@ -198,7 +200,7 @@ function BusinessAnalysesInner() {
                           )}
                         </div>
 
-                        <div className="flex items-center gap-1">
+                        {!isDemo && <div className="flex items-center gap-1">
                           {!isPrimary && (
                             <button
                               type="button"
@@ -231,7 +233,7 @@ function BusinessAnalysesInner() {
                           >
                             <Trash2 size={13} />
                           </button>
-                        </div>
+                        </div>}
                       </div>
 
                       <h3 className="text-sm font-semibold text-ink line-clamp-2 leading-snug group-hover:text-primary-40 transition">
@@ -269,7 +271,7 @@ function BusinessAnalysesInner() {
                           <span>Lihat Status Proses AI</span>
                         </Link>
                       )}
-                      <div className="grid grid-cols-2 gap-2">
+                      {!isDemo && <div className="grid grid-cols-2 gap-2">
                         <Link
                           href={`/business/analysis/konteks?analysisId=${encodeURIComponent(analysis.id)}&businessId=${encodeURIComponent(activeBiz.id)}`}
                           className="flex h-9 items-center justify-center whitespace-nowrap rounded-md border border-line bg-white px-3 text-xs font-medium text-muted transition hover:bg-panel hover:text-ink"
@@ -292,7 +294,7 @@ function BusinessAnalysesInner() {
                         >
                           Salin transkrip
                         </button>
-                      </div>
+                      </div>}
                     </div>
                   </div>
                 );

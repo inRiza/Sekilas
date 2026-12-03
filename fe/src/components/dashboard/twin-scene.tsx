@@ -279,6 +279,7 @@ const NO_ROTATION: Orientation = { quaternion: new THREE.Quaternion(), up: new T
 function siblingUrl(url: string, suffix: ".json" | ".path.json"): string | null {
   const fromPipeline =
     url.startsWith("/samples/") ||
+    url.startsWith("/demo/") ||
     url.includes("/storage/v1/object/public/twins/") ||
     url.includes("/storage/v1/object/public/videos/twins/");
   return fromPipeline ? url.replace(/\.(ply|splat)(\?.*)?$/, suffix) : null;

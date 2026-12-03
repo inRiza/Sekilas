@@ -30,6 +30,7 @@ import {
   SimulationRequiredError,
   subscribeCrudChanges,
 } from '@/lib/api/crud';
+import { useIsDemo } from '@/lib/demo/use-demo';
 import type { DashboardData, KeyInsight, WhatIfProjectionData } from '@/types/api';
 
 interface FixOption {
@@ -73,6 +74,7 @@ function insightTone(type: KeyInsight['type']) {
 
 function DashboardResultInner() {
   const router = useRouter();
+  const isDemo = useIsDemo();
   const searchParams = useSearchParams();
   const analysisId = searchParams.get('analysisId') || 'selasar-kopi';
   const businessId = searchParams.get('businessId');
@@ -314,7 +316,7 @@ function DashboardResultInner() {
             >
               Jelajah agen
             </Link>
-            <button
+            {!isDemo && <button
               type="button"
               onClick={async () => {
                 try {
@@ -330,7 +332,7 @@ function DashboardResultInner() {
               className="btn-primary inline-flex h-10 items-center gap-1.5 rounded-md px-4 text-xs font-medium text-white shadow-[0_4px_12px_rgba(52,102,229,0.3)]"
             >
               <Plus size={15} /> Analisis baru (transkrip sama)
-            </button>
+            </button>}
           </div>
         </div>
 

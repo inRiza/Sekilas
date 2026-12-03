@@ -27,6 +27,7 @@ import {
   subscribeCrudChanges,
 } from '@/lib/api/crud';
 import { signOutUser, useAuthUser } from '@/lib/auth/use-auth';
+import { useIsDemo } from '@/lib/demo/use-demo';
 import type { Analysis, Business } from '@/types/api';
 
 const NEW_ANALYSIS_HREF = '/business/analysis/konteks';
@@ -82,6 +83,7 @@ function BusinessNode({
   onOpenAnalysis: (id: string) => void;
 }) {
   const { open: sidebarOpen, setOpen, setOpenMobile } = useSidebar();
+  const isDemo = useIsDemo();
 
   return (
     <li className="list-none">
@@ -142,7 +144,7 @@ function BusinessNode({
               </li>
             );
           })}
-          <li>
+          {!isDemo && <li>
             <Link
               href={`${NEW_ANALYSIS_HREF}?businessId=${encodeURIComponent(business.id)}&mode=new`}
               onClick={() => setOpenMobile(false)}
@@ -151,7 +153,7 @@ function BusinessNode({
               <PlusIcon size={14} />
               Analisis baru di cabang ini
             </Link>
-          </li>
+          </li>}
         </ul>
       )}
     </li>
@@ -160,6 +162,7 @@ function BusinessNode({
 
 function AppSidebarInner() {
   const pathname = usePathname();
+  const isDemo = useIsDemo();
   const router = useRouter();
   const searchParams = useSearchParams();
   const analysisIdParam = searchParams.get('analysisId');
@@ -222,14 +225,14 @@ function AppSidebarInner() {
             <SekilasLogoIcon size={22} />
           </span>
         </Link>
-        <Link
+        {!isDemo && <Link
           href={newAnalysisTargetHref}
           title="Analisis baru"
           className="btn-primary flex h-9 items-center justify-center gap-2 rounded-md px-3 text-[13px] font-medium text-white group-data-[collapsible=icon]/sidebar:px-0 [&>span]:group-data-[collapsible=icon]/sidebar:hidden"
         >
           <PlusIcon size={16} />
           <span>Analisis baru</span>
-        </Link>
+        </Link>}
       </SidebarHeader>
 
       <SidebarContent>
